@@ -5,54 +5,44 @@ namespace App\Http\Controllers;
 use App\Http\Requests\NoteRequest;
 use Illuminate\Http\Request;
 use App\Models\Note;
+use Illuminate\Http\JsonResponse;
 
 class NoteController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): JsonResponse
     {
         $notes = Note::all();
         return response()->json($notes);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(NoteRequest $request)
+
+    public function store(NoteRequest $request): JsonResponse
     {
         $note = Note::create($request->all());
         return response()->json([
-            'message' => 'Note created successfully',
-            'note'  => $note
+            'success' => true,
+            'data' => $note
             ], 201);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Note $note)
+
+    public function show(Note $note): JsonResponse
     {
         return response()->json($note);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(NoteRequest $request, Note $note)
+
+    public function update(NoteRequest $request, Note $note): JsonResponse
     {
         $note->update($request->all());
         return response()->json([
-            'message' => 'Note updated successfully',
-            'note'  => $note
+            'success' => true,
+            'data' => $note
             ], 200);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Note $note)
+
+    public function destroy(Note $note): JsonResponse
     {
         $note->delete();
         return response()->json([
