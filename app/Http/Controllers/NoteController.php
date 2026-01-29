@@ -6,13 +6,17 @@ use App\Http\Requests\NoteRequest;
 use Illuminate\Http\Request;
 use App\Models\Note;
 use Illuminate\Http\JsonResponse;
+use App\Http\Resources\NoteResource;
+use Illuminate\Http\Resources\Json\JsonResource;
 
 class NoteController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(): JsonResource
     {
-        $notes = Note::all();
-        return response()->json($notes);
+
+        // return response()->json(Note::all());
+        //usando NoteResource::colection para mostrar una coleccion de recursos
+        return NoteResource::collection(Note::all());
     }
 
 
@@ -21,14 +25,16 @@ class NoteController extends Controller
         $note = Note::create($request->all());
         return response()->json([
             'success' => true,
-            'data' => $note
+            'data' => new NoteResource($note)
             ], 201);
     }
 
 
-    public function show(Note $note): JsonResponse
+    public function show(Note $note): JsonResource
     {
-        return response()->json($note);
+        // return response()->json($note);
+        // generamos un NoteResource para mostrar un recurso individual
+        return new NoteResource($note);
     }
 
 
@@ -37,7 +43,7 @@ class NoteController extends Controller
         $note->update($request->all());
         return response()->json([
             'success' => true,
-            'data' => $note
+            'data' => new NoteResource($note)
             ], 200);
     }
 
